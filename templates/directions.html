@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Направления подготовки{% endblock %}
+{% block content %}
+<h1>Направления подготовки</h1>
+<table class="result">
+    <tr><th>Код</th><th>Наименование</th><th>Факультет</th><th>Вступительные испытания</th>
+        <th>Проходной балл</th><th>Бюджет</th><th>Стоимость, руб./год</th><th>Форма</th></tr>
+    {% for d in directions %}
+    <tr>
+        <td>{{ d.code }}</td>
+        <td><b>{{ d.title }}</b><br><small>{{ d.description }}</small></td>
+        <td>{{ d.faculty }}</td>
+        <td>{{ d.subjects|join(", ") }}</td>
+        <td>{{ d.min_score }}</td>
+        <td>{{ d.budget_places }}</td>
+        <td>{{ "{:,}".format(d.price).replace(",", " ") }}</td>
+        <td>{{ d.form_study }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

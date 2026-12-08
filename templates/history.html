@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}История подборов{% endblock %}
+{% block content %}
+<h1>История подборов</h1>
+{% if not items %}
+    <p>Анкеты ещё не заполнялись.</p>
+{% else %}
+<table class="result">
+    <tr><th>№</th><th>Дата</th><th>Абитуриент</th><th>Топ-3 направления</th></tr>
+    {% for it in items %}
+    <tr>
+        <td>{{ it.id }}</td>
+        <td>{{ it.created }}</td>
+        <td>{{ it.name }}</td>
+        <td>{% for t in it.top %}{{ t.code }} {{ t.title }} ({{ t.total }}){% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+{% endblock %}
