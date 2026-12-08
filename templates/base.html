@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Выбор направления обучения{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+    <div class="wrap">
+        <a class="logo" href="{{ url_for('index') }}">ИС «Выбор направления»</a>
+        <nav>
+            <a href="{{ url_for('survey') }}">Анкета</a>
+            <a href="{{ url_for('directions') }}">Направления</a>
+            <a href="{{ url_for('history') }}">История</a>
+            {% if session.get('is_admin') %}
+                <a href="{{ url_for('admin') }}">Справочник</a>
+                <a href="{{ url_for('admin_logout') }}">Выход</a>
+            {% else %}
+                <a href="{{ url_for('admin_login') }}">Вход для сотрудников</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<main class="wrap">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}
+            <div class="flash {{ cat }}">{{ msg }}</div>
+        {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="wrap foot">
+    Приёмная комиссия университета, {{ year }}
+</footer>
+</body>
+</html>

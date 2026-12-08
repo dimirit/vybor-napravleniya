@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Справочник направлений{% endblock %}
+{% block content %}
+<h1>Справочник направлений</h1>
+
+<table class="result">
+    <tr><th>Код</th><th>Наименование</th><th>Предметы</th><th>Балл</th><th>Бюджет</th><th></th></tr>
+    {% for d in directions %}
+    <tr>
+        <td>{{ d.code }}</td>
+        <td>{{ d.title }}</td>
+        <td>{{ d.subjects|join(", ") }}</td>
+        <td>{{ d.min_score }}</td>
+        <td>{{ d.budget_places }}</td>
+        <td>
+            <form method="post" action="{{ url_for('admin_delete', direction_id=d.id) }}"
+                  onsubmit="return confirm('Удалить направление?')">
+                <button class="btn small danger">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>Добавить направление</h2>
+<form method="post" class="survey">
+    <div class="grid3">
+        <label>Код <input name="code" placeholder="09.03.02" required></label>
+        <label>Наименование <input name="title" required></label>
+        <label>Факультет <input name="faculty" required></label>
+        <label>Предметы ЕГЭ <input name="subjects" placeholder="rus,math,inf" required></label>
+        <label>Проходной балл <input type="number" name="min_score" required></label>
+        <label>Бюджетных мест <input type="number" name="budget_places" value="0"></label>
+        <label>Стоимость, руб./год <input type="number" name="price" value="0"></label>
+        <label>Форма обучения
+            <select name="form_study">
+                <option>очная</option><option>очно-заочная</option><option>заочная</option>
+            </select>
+        </label>
+        <label>Профиль интересов <input name="profile" placeholder="it=5, math=4"></label>
+    </div>
+    <label>Описание <textarea name="description" rows="3"></textarea></label>
+    <button class="btn" type="submit">Добавить</button>
+</form>
+{% endblock %}
