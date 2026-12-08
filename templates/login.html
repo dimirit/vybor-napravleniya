@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<h1>Вход для сотрудников приёмной комиссии</h1>
+<form method="post" class="survey narrow">
+    <label>Пароль
+        <input type="password" name="password" autofocus>
+    </label>
+    <button class="btn" type="submit">Войти</button>
+</form>
+{% endblock %}

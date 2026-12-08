@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Результат подбора{% endblock %}
+{% block content %}
+<h1>{{ name }}, ваши рекомендации</h1>
+
+{% if scores %}
+<p class="hint">Учтены баллы ЕГЭ:
+    {% for code, val in scores.items() %}{{ subjects[code] }} — {{ val }}{% if not loop.last %}; {% endif %}{% endfor %}
+</p>
+{% endif %}
+
+{% if not result %}
+    <p>По заданным условиям подходящих направлений не найдено. Попробуйте изменить фильтры.</p>
+{% endif %}
+
+<table class="result">
+    <tr>
+        <th>№</th><th>Направление</th><th>Интересы<br>K1</th><th>Шансы<br>K2</th>
+        <th>Экономика<br>K3</th><th>Итог, %</th><th>Заключение</th>
+    </tr>
+    {% for r in result %}
+    <tr class="{% if loop.index <= 3 and not r.missing %}top{% endif %}{% if r.missing %} muted{% endif %}">
+        <td>{{ loop.index }}</td>
+        <td><b>{{ r.direction.code }}</b> {{ r.direction.title }}<br>
+            <small>{{ r.direction.faculty }}; проходной балл {{ r.direction.min_score }}{% if r.ege_total %}, ваша сумма {{ r.ege_total }}{% endif %}</small></td>
+        <td>{{ "%.2f"|format(r.k1) }}</td>
+        <td>{{ "%.2f"|format(r.k2) }}</td>
+        <td>{{ "%.2f"|format(r.k3) }}</td>
+        <td><div class="bar"><span style="width: {{ r.total }}%"></span></div>{{ r.total }}</td>
+        <td>{{ r.verdict }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p class="hint">Итоговая оценка: R = 0,5·K1 + 0,35·K2 + 0,15·K3. Результат носит рекомендательный характер.</p>
+<a class="btn" href="{{ url_for('survey') }}">Пройти заново</a>
+{% endblock %}
