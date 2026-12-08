@@ -10,9 +10,9 @@ body {
 
 .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
-.top { background: #1f3b6e; color: #fff; }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-.top a { color: #fff; text-decoration: none; }
+header.top { background: #1f3b6e; color: #fff; }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+header.top a { color: #fff; text-decoration: none; }
 .logo { font-weight: 600; font-size: 18px; }
 nav a { margin-left: 18px; opacity: .9; }
 nav a:hover { opacity: 1; text-decoration: underline; }
@@ -63,7 +63,7 @@ h1 { color: #1f3b6e; font-weight: 600; }
 }
 .survey legend { font-weight: 600; color: #1f3b6e; padding: 0 6px; }
 .survey label { display: block; margin: 8px 0; }
-.survey input[type=text], .survey input[type=number], .survey input[type=password],
+.survey input:not([type=checkbox]):not([type=radio]),
 .survey select, .survey textarea {
     display: block;
     width: 100%;
@@ -92,7 +92,7 @@ table.result {
 }
 table.result th { background: #e8eef8; text-align: left; padding: 8px; font-weight: 600; }
 table.result td { padding: 8px; border-top: 1px solid #eef1f5; vertical-align: top; }
-table.result tr.top td { background: #eefaf0; }
+table.result tr.top td { background: #eefaf0; color: #222; }
 table.result tr.muted td { color: #999; }
 
 .bar { width: 90px; height: 8px; background: #e3e7ee; border-radius: 4px; margin-bottom: 3px; }
